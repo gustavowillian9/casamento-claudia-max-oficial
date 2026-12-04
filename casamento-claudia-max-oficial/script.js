@@ -285,6 +285,25 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     // ==========================================
+    // PRE-CARREGAMENTO DAS FOTOGRAFIAS
+    // ==========================================
+
+    // Inicia o carregamento de todas as fotos
+    // antes de o convidado navegar pelos capitulos.
+
+    const chapterImageCache = chapters.map(function (chapter) {
+
+        const img = new Image();
+
+        img.decoding = "async";
+
+        img.src = chapter.photo;
+
+        return img;
+
+    });
+
+    // ==========================================
     // SISTEMA DE TELAS INDEPENDENTES
     // ==========================================
 
