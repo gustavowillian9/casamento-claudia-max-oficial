@@ -1,10 +1,10 @@
 
 /* =========================================
-   CLAUDIA & MAX - CONVITE SEGURO V4.4
+   CLAUDIA & MAX - CONVITE SEGURO V4.5
    Desenvolvido por GUSTAVO WILLIAN
 
    Atualização:
-   - Locais disponíveis após confirmação
+   - Localização correta da recepção
    - Links para Google Maps
    - Segurança e bloqueio preservados
 ========================================= */
@@ -74,12 +74,9 @@ document.addEventListener("DOMContentLoaded", () => {
             address: "Av. Nossa Senhora do Carmo, 480 - Junco",
             city: "Cáceres - MT",
             time: "Logo após a cerimônia",
-            maps: "https://www.google.com/maps/search/?api=1&query=" +
-                encodeURIComponent(
-                    "Casa Dona Lourença, " +
-                    "Av. Nossa Senhora do Carmo, 480, " +
-                    "Junco, Cáceres, MT, Brasil"
-                )
+
+            // Localização confirmada pelos noivos.
+            maps: "https://www.google.com/maps/@-16.0948807,-57.6881859,125a,75y,261.75h,86.47t/data=!3m10!1e1!3m8!1s-uN4uTXYKtu-5OIUfokq5w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.5311489213396072%26panoid%3D-uN4uTXYKtu-5OIUfokq5w%26yaw%3D261.7493643627307!7i16384!8i8192!9m2!1b1!2i49"
         }
 
     };
@@ -600,7 +597,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Caso precise alterar sua resposta, " +
                     "entre em contato com os noivos.";
 
-                // Mostra os locais e os contatos.
                 locations.hidden = false;
                 contacts.hidden = false;
 
@@ -622,8 +618,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Caso precise alterar sua resposta, " +
                     "entre em contato com os noivos.";
 
-                // Mantém os locais disponíveis
-                // quando o convidado retorna ao link.
                 locations.hidden = false;
                 contacts.hidden = false;
 
