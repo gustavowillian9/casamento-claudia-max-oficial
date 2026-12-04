@@ -1,7 +1,12 @@
 
 /* =========================================
-   CLAUDIA & MAX - CONVITE SEGURO V4.3
+   CLAUDIA & MAX - CONVITE SEGURO V4.4
    Desenvolvido por GUSTAVO WILLIAN
+
+   Atualização:
+   - Locais disponíveis após confirmação
+   - Links para Google Maps
+   - Segurança e bloqueio preservados
 ========================================= */
 
 document.documentElement.classList.add(
@@ -41,6 +46,40 @@ document.addEventListener("DOMContentLoaded", () => {
             name: "Max",
             phone: "556596395129",
             display: "(65) 9639-5129"
+        }
+
+    };
+
+    // =====================================
+    // LOCAIS DO CASAMENTO
+    // =====================================
+
+    const LOCATIONS = {
+
+        ceremony: {
+            name: "Capela Nossa Senhora do Carmo e São Vicente",
+            address: "Rua dos Poaeiros, 65 - Junco",
+            city: "Cáceres - MT",
+            date: "31 de julho de 2027",
+            time: "17h00",
+            maps: "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(
+                    "Capela Nossa Senhora do Carmo e São Vicente, " +
+                    "Rua dos Poaeiros, 65, Junco, Cáceres, MT, Brasil"
+                )
+        },
+
+        reception: {
+            name: "Casa Dona Lourença",
+            address: "Av. Nossa Senhora do Carmo, 480 - Junco",
+            city: "Cáceres - MT",
+            time: "Logo após a cerimônia",
+            maps: "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(
+                    "Casa Dona Lourença, " +
+                    "Av. Nossa Senhora do Carmo, 480, " +
+                    "Junco, Cáceres, MT, Brasil"
+                )
         }
 
     };
@@ -99,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
             stroke="currentColor"
             stroke-width="1.5"
             stroke-linecap="round"
+            stroke-linejoin="round"
             aria-hidden="true">
 
             <path d="M3 9a15 15 0 0 1 18 0"/>
@@ -183,6 +223,133 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <p id="invitationSecurityDescription">
                 </p>
+
+                <!-- LOCAIS DO CASAMENTO -->
+
+                <div id="invitationSecurityLocations"
+                    hidden>
+
+                    <div class="invitation-security-divider">
+                    </div>
+
+                    <h2 style="
+                        font-family: Georgia, serif;
+                        font-size: 23px;
+                        font-weight: normal;
+                        margin: 20px 0;
+                        color: #624331;
+                    ">
+                        Locais do casamento
+                    </h2>
+
+                    <div style="
+                        background: #f8f3ec;
+                        border: 1px solid #e4d5c2;
+                        border-radius: 12px;
+                        padding: 18px 12px;
+                        margin-bottom: 14px;
+                        text-align: center;
+                    ">
+
+                        <h3 style="
+                            font-family: Georgia, serif;
+                            color: #624331;
+                            margin: 0 0 10px;
+                        ">
+                            ⛪ Cerimônia religiosa
+                        </h3>
+
+                        <p>
+                            <strong>
+                                ${LOCATIONS.ceremony.name}
+                            </strong>
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.ceremony.address}
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.ceremony.city}
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.ceremony.date}
+                            às ${LOCATIONS.ceremony.time}
+                        </p>
+
+                        <a
+                            id="securityCeremonyMap"
+                            class="invitation-security-contact"
+                            href="${LOCATIONS.ceremony.maps}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style="
+                                display: block;
+                                margin-top: 14px;
+                                text-align: center;
+                            "
+                        >
+                            📍 Ver localização da cerimônia
+                        </a>
+
+                    </div>
+
+                    <div style="
+                        background: #f8f3ec;
+                        border: 1px solid #e4d5c2;
+                        border-radius: 12px;
+                        padding: 18px 12px;
+                        margin-bottom: 14px;
+                        text-align: center;
+                    ">
+
+                        <h3 style="
+                            font-family: Georgia, serif;
+                            color: #624331;
+                            margin: 0 0 10px;
+                        ">
+                            🥂 Recepção
+                        </h3>
+
+                        <p>
+                            <strong>
+                                ${LOCATIONS.reception.name}
+                            </strong>
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.reception.address}
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.reception.city}
+                        </p>
+
+                        <p>
+                            ${LOCATIONS.reception.time}
+                        </p>
+
+                        <a
+                            id="securityReceptionMap"
+                            class="invitation-security-contact"
+                            href="${LOCATIONS.reception.maps}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style="
+                                display: block;
+                                margin-top: 14px;
+                                text-align: center;
+                            "
+                        >
+                            📍 Ver localização da recepção
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTATOS DOS NOIVOS -->
 
                 <div id="invitationSecurityContacts"
                     hidden>
@@ -385,12 +552,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const contacts =
             $("invitationSecurityContacts");
 
+        const locations =
+            $("invitationSecurityLocations");
+
         const retry =
             $("invitationSecurityRetry");
 
         loader.hidden = true;
         icon.hidden = false;
         contacts.hidden = true;
+        locations.hidden = true;
         retry.hidden = true;
 
         description.textContent = "";
@@ -429,6 +600,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Caso precise alterar sua resposta, " +
                     "entre em contato com os noivos.";
 
+                // Mostra os locais e os contatos.
+                locations.hidden = false;
                 contacts.hidden = false;
 
                 break;
@@ -449,6 +622,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Caso precise alterar sua resposta, " +
                     "entre em contato com os noivos.";
 
+                // Mantém os locais disponíveis
+                // quando o convidado retorna ao link.
+                locations.hidden = false;
                 contacts.hidden = false;
 
                 break;
@@ -680,9 +856,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     }, CHECK_INTERVAL);
-
-    // Verificar novamente quando o usuario
-    // retornar para a pagina.
 
     document.addEventListener(
         "visibilitychange",
