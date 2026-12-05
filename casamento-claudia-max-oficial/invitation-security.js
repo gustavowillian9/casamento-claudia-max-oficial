@@ -1,12 +1,13 @@
 
 /* =========================================
-   CLAUDIA & MAX - CONVITE SEGURO V4.5
+   CLAUDIA & MAX - CONVITE SEGURO V4.6
    Desenvolvido por GUSTAVO WILLIAN
 
-   Atualização:
-   - Localização correta da recepção
-   - Links para Google Maps
-   - Segurança e bloqueio preservados
+   - Segurança dos convites
+   - Confirmação de presença
+   - Locais do casamento
+   - Lista de presentes
+   - Contatos dos noivos
 ========================================= */
 
 document.documentElement.classList.add(
@@ -31,31 +32,27 @@ document.addEventListener("DOMContentLoaded", () => {
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     // =====================================
-    // CONTATOS DOS NOIVOS
+    // CONTATOS
     // =====================================
 
     const CONTACTS = {
-
         bride: {
             name: "Cláudia",
             phone: "556599364947",
             display: "(65) 9936-4947"
         },
-
         groom: {
             name: "Max",
             phone: "556596395129",
             display: "(65) 9639-5129"
         }
-
     };
 
     // =====================================
-    // LOCAIS DO CASAMENTO
+    // LOCAIS
     // =====================================
 
     const LOCATIONS = {
-
         ceremony: {
             name: "Capela Nossa Senhora do Carmo e São Vicente",
             address: "Rua dos Poaeiros, 65 - Junco",
@@ -74,12 +71,16 @@ document.addEventListener("DOMContentLoaded", () => {
             address: "Av. Nossa Senhora do Carmo, 480 - Junco",
             city: "Cáceres - MT",
             time: "Logo após a cerimônia",
-
-            // Localização confirmada pelos noivos.
             maps: "https://www.google.com/maps/@-16.0948807,-57.6881859,125a,75y,261.75h,86.47t/data=!3m10!1e1!3m8!1s-uN4uTXYKtu-5OIUfokq5w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.5311489213396072%26panoid%3D-uN4uTXYKtu-5OIUfokq5w%26yaw%3D261.7493643627307!7i16384!8i8192!9m2!1b1!2i49"
         }
-
     };
+
+    // =====================================
+    // LISTA DE PRESENTES
+    // =====================================
+
+    const GIFT_LIST_URL =
+        "https://casamento-ucfp.listaideal.com.br/pt/";
 
     let busy = false;
     let accessGranted = false;
@@ -100,14 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true">
-
             <rect x="5" y="10"
                 width="14" height="11" rx="2"/>
-
             <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
-
             <path d="M12 14v3"/>
-
         </svg>
     `;
 
@@ -119,13 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true">
-
             <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
                 9 9 0 0 1-4-.9L3 21l1.9-5.5
                 a9 9 0 0 1-.9-4A8.5 8.5
                 0 0 1 12.5 3h.5a8.5 8.5
                 0 0 1 8 8v.5Z"/>
-
         </svg>
     `;
 
@@ -137,12 +132,10 @@ document.addEventListener("DOMContentLoaded", () => {
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true">
-
             <path d="M3 9a15 15 0 0 1 18 0"/>
             <path d="M6 13a10 10 0 0 1 12 0"/>
             <path d="M9 17a5 5 0 0 1 6 0"/>
             <circle cx="12" cy="21" r=".7"/>
-
         </svg>
     `;
 
@@ -154,10 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true">
-
             <circle cx="12" cy="12" r="9"/>
             <path d="m8 12 3 3 5-6"/>
-
         </svg>
     `;
 
@@ -206,16 +197,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 <h1 id="invitationSecurityTitle"
                     tabindex="-1"
                     aria-live="polite">
-
                     Validando convite
-
                 </h1>
 
                 <p id="invitationSecurityMessage">
-
                     Aguarde enquanto verificamos
                     seu convite exclusivo.
-
                 </p>
 
                 <p id="invitationSecurityDescription">
@@ -238,6 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     ">
                         Locais do casamento
                     </h2>
+
+                    <!-- CERIMONIA -->
 
                     <div style="
                         background: #f8f3ec;
@@ -292,6 +281,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
+                    <!-- RECEPCAO -->
+
                     <div style="
                         background: #f8f3ec;
                         border: 1px solid #e4d5c2;
@@ -340,6 +331,63 @@ document.addEventListener("DOMContentLoaded", () => {
                             "
                         >
                             📍 Ver localização da recepção
+                        </a>
+
+                    </div>
+
+                    <!-- LISTA DE PRESENTES -->
+
+                    <div class="invitation-security-divider">
+                    </div>
+
+                    <div style="
+                        background: #f8f3ec;
+                        border: 1px solid #e4d5c2;
+                        border-radius: 12px;
+                        padding: 20px 14px;
+                        margin: 20px 0 14px;
+                        text-align: center;
+                    ">
+
+                        <h2 style="
+                            font-family: Georgia, serif;
+                            font-size: 23px;
+                            font-weight: normal;
+                            color: #624331;
+                            margin: 0 0 12px;
+                        ">
+                            🎁 Lista de Presentes
+                        </h2>
+
+                        <p style="
+                            color: #624331;
+                            line-height: 1.6;
+                            margin-bottom: 16px;
+                        ">
+                            Sua presença é o nosso maior presente!
+                            Mas, se desejar nos presentear,
+                            preparamos uma lista especial
+                            com muito carinho.
+                        </p>
+
+                        <a
+                            id="securityGiftList"
+                            href="${GIFT_LIST_URL}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style="
+                                display: block;
+                                background: #795239;
+                                color: #ffffff;
+                                padding: 16px 12px;
+                                border-radius: 10px;
+                                text-decoration: none;
+                                font-family: Georgia, serif;
+                                font-size: 16px;
+                                text-align: center;
+                            "
+                        >
+                            🎁 Ver nossa lista de presentes
                         </a>
 
                     </div>
@@ -394,16 +442,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     class="invitation-security-retry"
                     type="button"
                     hidden>
-
                     Tentar novamente
-
                 </button>
 
                 <p class="invitation-security-signature">
-
                     Com carinho,<br>
                     Cláudia &amp; Max.
-
                 </p>
 
             </div>
@@ -414,15 +458,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("invitationSecurityRetry")
             .addEventListener("click", () => {
-
                 window.location.reload();
-
             });
 
     }
 
     // =====================================
-    // MENSAGENS DO WHATSAPP
+    // WHATSAPP DOS NOIVOS
     // =====================================
 
     function updateContacts(status) {
@@ -476,7 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // INTERROMPER CONTEUDO DO CONVITE
+    // INTERROMPER MIDIAS
     // =====================================
 
     function stopMedia() {
@@ -485,13 +527,9 @@ document.addEventListener("DOMContentLoaded", () => {
             .forEach(media => {
 
                 try {
-
                     media.pause();
-
                 } catch (error) {
-
                     // Ignorar falhas de pausa.
-
                 }
 
             });
@@ -503,9 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const frame = $("integratedRsvpFrame");
 
         if (frame) {
-
             frame.src = "about:blank";
-
         }
 
     }
@@ -528,32 +564,16 @@ document.addEventListener("DOMContentLoaded", () => {
         $("invitationSecurityGate").hidden = false;
 
         stopMedia();
-
         clearRSVP();
 
-        const title =
-            $("invitationSecurityTitle");
-
-        const message =
-            $("invitationSecurityMessage");
-
-        const description =
-            $("invitationSecurityDescription");
-
-        const icon =
-            $("invitationSecurityIcon");
-
-        const loader =
-            $("invitationSecurityLoader");
-
-        const contacts =
-            $("invitationSecurityContacts");
-
-        const locations =
-            $("invitationSecurityLocations");
-
-        const retry =
-            $("invitationSecurityRetry");
+        const title = $("invitationSecurityTitle");
+        const message = $("invitationSecurityMessage");
+        const description = $("invitationSecurityDescription");
+        const icon = $("invitationSecurityIcon");
+        const loader = $("invitationSecurityLoader");
+        const contacts = $("invitationSecurityContacts");
+        const locations = $("invitationSecurityLocations");
+        const retry = $("invitationSecurityRetry");
 
         loader.hidden = true;
         icon.hidden = false;
@@ -722,7 +742,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!code || !validUUID.test(code)) {
 
             showGate("invalid");
-
             return;
 
         }
@@ -730,7 +749,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!db) {
 
             showGate("error");
-
             return;
 
         }
@@ -742,9 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const controller = new AbortController();
 
         const timeout = setTimeout(() => {
-
             controller.abort();
-
         }, 10000);
 
         try {
@@ -766,7 +782,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ) {
 
                 unlockInvitation();
-
                 return;
 
             }
@@ -781,7 +796,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ) {
 
                 showGate(data.status);
-
                 return;
 
             }
@@ -797,7 +811,6 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
 
             clearTimeout(timeout);
-
             busy = false;
 
         }
